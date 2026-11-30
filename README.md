@@ -1,8 +1,8 @@
-# LLM Inference Platform
+# Airgapped LLM Serving Stack
 
-> 单节点双卡 LLM 推理平台工程模板：vLLM + Kubernetes + KV 缓存分层 + 可观测性 + 生命周期脚本。
+> 离线单节点 LLM 服务栈工程模板：vLLM + Kubernetes + 文档解析/向量化 + KV 缓存分层 + 可观测性 + 生命周期脚本。
 
-这是一个**脱敏后的参考实现**，用于在 2×16GB GPU 的单节点上部署 35B 级 MoE 模型。仓库保留平台工程中可复用的 YAML、systemd 生命周期、容量核算、排障记录和评测工具；所有环境特定数据与真实凭据均已移除。
+这是一个**脱敏后的参考实现**，用于在无外网的 2×16GB GPU 单节点上部署 35B 级 MoE 模型并配套一套本地 RAG 检索管线。仓库保留平台工程中可复用的 YAML、systemd 生命周期、容量核算、排障记录和评测工具；所有环境特定数据与真实凭据均已移除。
 
 > 这不是开箱即用的生产发行版。硬件型号、模型路径、端口和资源参数都需要按你的环境调整。
 
@@ -41,7 +41,7 @@ Prometheus ──► vLLM / embedding / node / GPU exporters
 ## 目录
 
 ```text
-llm-inference-platform/
+airgap-llm-serving-stack/
 ├── yaml/
 │   ├── qwen3-35b-deployment.yaml   vLLM 主服务（NVIDIA_VISIBLE_DEVICES 钉卡）
 │   ├── qwen3-35b-nodeport.yaml     NodePort Service
@@ -97,8 +97,8 @@ kubectl -n llm-serving get deploy,pod,svc
 ### 4. 可选：systemd 生命周期托管
 
 ```bash
-sudo mkdir -p /opt/llm-inference-platform
-sudo cp -r yaml systemd docs eval README.md /opt/llm-inference-platform/
+sudo mkdir -p /opt/airgap-llm-serving-stack
+sudo cp -r yaml systemd docs eval README.md /opt/airgap-llm-serving-stack/
 sudo cp systemd/platfrom.service /etc/systemd/system/
 # 如需钉卡，编辑 service 里的 LLM_GPU_UUIDS / EMBED_GPU_UUID
 sudo systemctl daemon-reload

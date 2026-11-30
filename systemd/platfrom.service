@@ -9,7 +9,7 @@ Wants=kubelet.service containerd.service
 Type=oneshot
 RemainAfterExit=yes
 Environment=KUBECONFIG=/etc/kubernetes/admin.conf
-Environment=REPO_DIR=/opt/llm-inference-platform
+Environment=REPO_DIR=/opt/airgap-llm-serving-stack
 Environment=NAMESPACE=llm-serving
 # GPU UUID pinning (drift-free). Find UUIDs with:
 #   nvidia-smi --query-gpu=index,uuid,pci.bus_id --format=csv
@@ -25,9 +25,9 @@ Environment=DEVICE_PLUGIN_DS=nvidia-device-plugin
 
 # restart is idempotent: it deletes (blocking until pods terminate) then starts,
 # so both boot and `systemctl restart` take the same clean path.
-ExecStart=/opt/llm-inference-platform/systemd/platfrom-manage.sh restart
-ExecStop=/opt/llm-inference-platform/systemd/platfrom-manage.sh stop
-ExecStopPost=/opt/llm-inference-platform/systemd/platfrom-manage.sh verify-stopped
+ExecStart=/opt/airgap-llm-serving-stack/systemd/platfrom-manage.sh restart
+ExecStop=/opt/airgap-llm-serving-stack/systemd/platfrom-manage.sh stop
+ExecStopPost=/opt/airgap-llm-serving-stack/systemd/platfrom-manage.sh verify-stopped
 
 # start includes apiserver wait (180s) + device plugin wait (300s).
 TimeoutStartSec=900
